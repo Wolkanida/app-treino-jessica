@@ -42,6 +42,7 @@ class _MyHomePageState extends State<MyHomePage> {
   final TextEditingController _nomeController = TextEditingController();
   final TextEditingController _telefoneController = TextEditingController();
   final TextEditingController _dataController = TextEditingController();
+  DateTime? _dataEscolhida;
   @override
   void initState() {
     super. initState();
@@ -85,6 +86,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 lastDate: DateTime(2100),
               );
               if (data != null) {
+                _dataEscolhida = data;
                 _dataController.text = '${data.day}/${data.month}/${data.year}';
               }
             },
@@ -108,10 +110,13 @@ class _MyHomePageState extends State<MyHomePage> {
                 await Supabase.instance.client.from('alunos').insert({
                   'nome': nome,
                   'telefone': telefone.isEmpty ? null : telefone,
+                  'data_inicio': _dataEscolhida?.toIso8601String().split('T')[0],
                 });
                 if (!context.mounted) return;
                 _nomeController.clear();
                 _telefoneController.clear();
+                _dataController.clear();
+                _dataEscolhida = null;
                 Navigator.pop(context);
                 _carregarAlunos();
                 },
