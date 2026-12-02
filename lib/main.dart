@@ -240,7 +240,7 @@ String _formatarData(String data) {
           children: [
           Text('Treinos e medidas de $nomeAluno entrarão aqui.'),
           Text('Telefone/Whats para contato: ${telefone ?? 'Telefone não informado!'}'),
-          Text('Data de Inicio: ${dataInicio ?? 'Data não informada, favor preencher'}',
+          Text('Data de Inicio: ${dataInicio == null ? 'Data não informada, favor preencher' : _formatarData(dataInicio!)}',
           style: TextStyle(color: dataInicio == null ? Colors.red : Colors.green),
           ),
           ],
